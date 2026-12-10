@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, Icosahedron, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
+import type { Theme } from "@/lib/theme";
 
 const ACCENT_A = "#6ee7f9";
 const ACCENT_B = "#a78bfa";
@@ -21,11 +22,16 @@ function useReducedMotion() {
 }
 
 /** A slowly turning distorted core that leans toward the pointer. */
-function Core({ reduced }: { reduced: boolean }) {
+function Core({ reduced, theme }: { reduced: boolean; theme: Theme }) {
+  const light = theme === "light";
   const group = useRef<THREE.Group>(null);
   const target = useRef({ x: 0, y: 0 });
   const width = useThree((s) => s.size.width);
   const narrow = width < 760;
+  const coreColor = light ? "#f2fafd" : "#12333c";
+  const emissive = light ? "#0e7490" : ACCENT_A;
+  const wireColor = light ? "#6d28d9" : ACCENT_B;
+  const wireOpacity = light ? (narrow ? 0.24 : 0.32) : narrow ? 0.16 : 0.22;
 
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
@@ -64,11 +70,11 @@ function Core({ reduced }: { reduced: boolean }) {
       >
         <Icosahedron args={[1.32, 1]}>
           <MeshDistortMaterial
-            color="#12333c"
-            emissive={ACCENT_A}
-            emissiveIntensity={0.1}
-            roughness={0.16}
-            metalness={0.6}
+            color={coreColor}
+            emissive={emissive}
+            emissiveIntensity={light ? 0.16 : 0.1}
+            roughness={light ? 0.3 : 0.16}
+            metalness={light ? 0.35 : 0.6}
             distort={reduced ? 0 : 0.32}
             speed={reduced ? 0 : 1.6}
           />
@@ -76,10 +82,10 @@ function Core({ reduced }: { reduced: boolean }) {
 
         <Icosahedron args={[1.9, 0]} scale={1}>
           <meshBasicMaterial
-            color={ACCENT_B}
+            color={wireColor}
             wireframe
             transparent
-            opacity={narrow ? 0.16 : 0.22}
+            opacity={wireOpacity}
           />
         </Icosahedron>
       </Float>
@@ -88,7 +94,8 @@ function Core({ reduced }: { reduced: boolean }) {
 }
 
 /** Light dust field: 420 points in a shell, no textures. */
-function Dust({ reduced }: { reduced: boolean }) {
+function Dust({ reduced, theme }: { reduced: boolean; theme: Theme }) {
+  const light = theme === "light";
   const points = useRef<THREE.Points>(null);
   const geometry = useRef<THREE.BufferGeometry>(null);
 
@@ -121,9 +128,9 @@ function Dust({ reduced }: { reduced: boolean }) {
       <bufferGeometry ref={geometry} />
       <pointsMaterial
         size={0.026}
-        color={ACCENT_A}
+        color={light ? "#0e7490" : ACCENT_A}
         transparent
-        opacity={0.55}
+        opacity={light ? 0.42 : 0.55}
         sizeAttenuation
         depthWrite={false}
       />
@@ -144,7 +151,7 @@ function FrameGuard() {
   return null;
 }
 
-export default function HeroScene() {
+export default function HeroScene({ theme = "dark" }: { theme?: Theme }) {
   const reduced = useReducedMotion();
   const [ready, setReady] = useState(false);
 
@@ -163,12 +170,15 @@ export default function HeroScene() {
           gl={{ antialias: true, powerPreference: "high-performance" }}
           frameloop={reduced ? "demand" : "always"}
         >
-          <ambientLight intensity={0.25} />
-          <directionalLight position={[4, 5, 6]} intensity={2.2} />
+          <ambientLight intensity={theme === "light" ? 0.6 : 0.25} />
+          <directionalLight
+            position={[4, 5, 6]}
+            intensity={theme === "light" ? 2.4 : 2.2}
+          />
           <pointLight position={[-5, -2, 2]} color={ACCENT_A} intensity={14} />
           <pointLight position={[3, -4, -4]} color={ACCENT_B} intensity={16} />
-          <Core reduced={reduced} />
-          <Dust reduced={reduced} />
+          <Core reduced={reduced} theme={theme} />
+          <Dust reduced={reduced} theme={theme} />
           <FrameGuard />
         </Canvas>
       ) : null}

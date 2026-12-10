@@ -127,10 +127,10 @@ function Dust({ reduced, theme }: { reduced: boolean; theme: Theme }) {
     <points ref={points}>
       <bufferGeometry ref={geometry} />
       <pointsMaterial
-        size={0.026}
+        size={light ? 0.019 : 0.026}
         color={light ? "#0e7490" : ACCENT_A}
         transparent
-        opacity={light ? 0.42 : 0.55}
+        opacity={light ? 0.28 : 0.55}
         sizeAttenuation
         depthWrite={false}
       />

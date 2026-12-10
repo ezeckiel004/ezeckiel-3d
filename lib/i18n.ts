@@ -25,6 +25,13 @@ export type Dict = {
     paragraphs: string[];
     facts: { label: string; value: string }[];
   };
+  theme: {
+    label: string;
+    light: string;
+    dark: string;
+    toLight: string;
+    toDark: string;
+  };
   skills: { heading: string; lead: string };
   projects: { heading: string; lead: string; role: string; note: string };
   contact: { heading: string; lead: string; cta: string };
@@ -70,6 +77,13 @@ export const dict: Record<Lang, Dict> = {
         { label: "Stack", value: "NestJS, Laravel, Flutter, React" },
         { label: "Status", value: "Open to work" },
       ],
+    },
+    theme: {
+      label: "Theme",
+      light: "Light",
+      dark: "Dark",
+      toLight: "Switch to light theme",
+      toDark: "Switch to dark theme",
     },
     skills: {
       heading: "Skills",
@@ -127,6 +141,13 @@ export const dict: Record<Lang, Dict> = {
         { label: "Stack", value: "NestJS, Laravel, Flutter, React" },
         { label: "Statut", value: "Ouvert aux projets" },
       ],
+    },
+    theme: {
+      label: "Thème",
+      light: "Clair",
+      dark: "Sombre",
+      toLight: "Passer au thème clair",
+      toDark: "Passer au thème sombre",
     },
     skills: {
       heading: "Compétences",

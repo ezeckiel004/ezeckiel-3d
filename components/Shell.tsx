@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import HeroScene from "./HeroScene";
+import { ThemeButton, useTheme } from "./ThemeToggle";
 import { dict, hrefFor, storageKey, type Lang } from "@/lib/i18n";
 
 const sectionHrefs = ["#about", "#skills", "#projects", "#contact"];
@@ -71,6 +72,7 @@ export function Nav({ lang = "en" }: { lang?: Lang }) {
           ))}
         </nav>
         <div className="nav-right">
+          <ThemeButton labels={t.theme} />
           <LangSwitch lang={lang} label={t.nav.language} />
           <a className="nav-cta" href="mailto:kantchiezeckiel@gmail.com">
             {t.nav.cta}
@@ -83,6 +85,7 @@ export function Nav({ lang = "en" }: { lang?: Lang }) {
 
 export function Hero({ lang = "en" }: { lang?: Lang }) {
   const [mounted, setMounted] = useState(false);
+  const theme = useTheme();
   const t = dict[lang];
 
   useEffect(() => {
@@ -91,7 +94,11 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <section className="hero" id="top">
-      {mounted ? <HeroScene /> : <div className="hero-canvas hero-fallback" />}
+      {mounted ? (
+        <HeroScene theme={theme} />
+      ) : (
+        <div className="hero-canvas hero-fallback" />
+      )}
       <div className="hero-fade" />
       <div className="hero-inner">
         <span className="eyebrow">

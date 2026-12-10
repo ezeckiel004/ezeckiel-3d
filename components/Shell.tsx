@@ -1,39 +1,89 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import HeroScene from "./HeroScene";
+import { dict, hrefFor, storageKey, type Lang } from "@/lib/i18n";
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
-];
+const sectionHrefs = ["#about", "#skills", "#projects", "#contact"];
 
-export function Nav() {
+function saveChoice(lang: Lang) {
+  try {
+    window.localStorage.setItem(storageKey, lang);
+  } catch {
+    /* storage can be blocked; the URL still carries the language */
+  }
+}
+
+export function LangSwitch({
+  lang,
+  label,
+  className = "",
+}: {
+  lang: Lang;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div className={`lang-switch ${className}`.trim()} role="group" aria-label={label}>
+      {lang === "en" ? (
+        <span className="is-active" aria-current="true">
+          EN
+        </span>
+      ) : (
+        <Link href={hrefFor.en} hrefLang="en" lang="en" onClick={() => saveChoice("en")}>
+          EN
+        </Link>
+      )}
+      {lang === "fr" ? (
+        <span className="is-active" aria-current="true">
+          FR
+        </span>
+      ) : (
+        <Link
+          href={hrefFor.fr}
+          hrefLang="fr"
+          lang="fr"
+          onClick={() => saveChoice("fr")}
+        >
+          FR
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function Nav({ lang = "en" }: { lang?: Lang }) {
+  const t = dict[lang];
+  const labels = [t.nav.about, t.nav.skills, t.nav.projects, t.nav.contact];
+
   return (
     <header className="nav">
       <div className="nav-inner">
         <a className="brand" href="#top">
           Kantchi<span>.</span>
         </a>
-        <nav className="nav-links" aria-label="Sections">
-          {links.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
+        <nav className="nav-links" aria-label={t.nav.sections}>
+          {sectionHrefs.map((href, i) => (
+            <a key={href} href={href}>
+              {labels[i]}
             </a>
           ))}
         </nav>
-        <a className="nav-cta" href="mailto:kantchiezeckiel@gmail.com">
-          Get in touch
-        </a>
+        <div className="nav-right">
+          <LangSwitch lang={lang} label={t.nav.language} />
+          <a className="nav-cta" href="mailto:kantchiezeckiel@gmail.com">
+            {t.nav.cta}
+          </a>
+        </div>
       </div>
     </header>
   );
 }
 
-export function Hero() {
+export function Hero({ lang = "en" }: { lang?: Lang }) {
   const [mounted, setMounted] = useState(false);
+  const t = dict[lang];
 
   useEffect(() => {
     setMounted(true);
@@ -46,22 +96,19 @@ export function Hero() {
       <div className="hero-inner">
         <span className="eyebrow">
           <span className="dot" />
-          Cotonou, Bénin — available
+          {t.hero.eyebrow}
         </span>
         <h1>
           Kantchi
           <br />
-          Ezéckiel, <em>builder</em>
+          Ezéckiel, <em>{t.hero.role}</em>
           <br />
-          of web &amp; mobile.
+          {t.hero.tail}
         </h1>
-        <p className="hero-sub">
-          Full stack and mobile developer. I build APIs, web apps and mobile
-          apps with NestJS, Laravel, Flutter and React.
-        </p>
+        <p className="hero-sub">{t.hero.sub}</p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#projects">
-            See projects
+            {t.hero.seeProjects}
           </a>
           <a
             className="btn btn-ghost"
@@ -69,10 +116,10 @@ export function Hero() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            Old portfolio ↗
+            {t.hero.oldPortfolio}
           </a>
         </div>
-        <p className="hero-hint">Move your pointer over the shape</p>
+        <p className="hero-hint">{t.hero.hint}</p>
       </div>
     </section>
   );

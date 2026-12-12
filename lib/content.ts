@@ -1,13 +1,27 @@
-export const projectNames = [
-  "Tawssil",
-  "ChopChop",
-  "Cabyoo",
-  "My_RH",
-  "Maison Aura",
-  "Campus Talents",
-  "MDT",
-  "Blipzy",
-  "Routin",
+export type Project = {
+  name: string;
+  /** Live site URL. Only set it when the site is online. */
+  href?: string;
+  stack?: string[];
+  recent?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    name: "Kandid",
+    href: "https://kandid-nine.vercel.app",
+    stack: ["Next.js", "React", "TypeScript"],
+    recent: true,
+  },
+  { name: "Tawssil" },
+  { name: "ChopChop", href: "https://chopchop-coral.vercel.app" },
+  { name: "Cabyoo" },
+  { name: "My_RH" },
+  { name: "Maison Aura" },
+  { name: "Campus Talents", href: "https://campustalents.vercel.app" },
+  { name: "MDT", href: "https://mdtwebsite.vercel.app" },
+  { name: "Blipzy", href: "https://blipzy-ecru.vercel.app" },
+  { name: "Routin" },
 ];
 
 export const skills = [

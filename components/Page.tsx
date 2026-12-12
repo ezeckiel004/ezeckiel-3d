@@ -1,5 +1,5 @@
 import { Nav, Hero } from "./Shell";
-import { skills, projectNames, contact } from "@/lib/content";
+import { skills, projects, contact } from "@/lib/content";
 import { dict, type Lang } from "@/lib/i18n";
 
 export function Page({ lang }: { lang: Lang }) {
@@ -61,12 +61,57 @@ export function Page({ lang }: { lang: Lang }) {
             </div>
             <p className="lead">{t.projects.lead}</p>
             <div className="projects">
-              {projectNames.map((name) => (
-                <article className="card" key={name}>
-                  <span className="card-name">{name}</span>
-                  <span className="card-role">{t.projects.role}</span>
-                </article>
-              ))}
+              {projects.map((project) => {
+                const body = (
+                  <>
+                    <span className="card-name">{project.name}</span>
+                    <span className="card-role">
+                      {project.stack ? project.stack.join(" · ") : t.projects.role}
+                    </span>
+                    {project.recent ? (
+                      <span className="card-flag">{t.projects.recent}</span>
+                    ) : null}
+                    {project.href ? (
+                      <span className="card-link">
+                        {t.projects.viewSite}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          width="14"
+                          height="14"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M14 4h6v6" />
+                          <path d="M20 4 10 14" />
+                          <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                        </svg>
+                      </span>
+                    ) : null}
+                  </>
+                );
+
+                // The whole card is one link, and the pill keeps the label visible on a phone.
+                return project.href ? (
+                  <a
+                    className="card card-live"
+                    key={project.name}
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.name} — ${t.projects.viewSite}`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <article className="card" key={project.name}>
+                    {body}
+                  </article>
+                );
+              })}
             </div>
             <p className="note">{t.projects.note}</p>
           </div>

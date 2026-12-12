@@ -22,6 +22,11 @@ export const projects: Project[] = [
   { name: "MDT", href: "https://mdtwebsite.vercel.app" },
   { name: "Blipzy", href: "https://blipzy-ecru.vercel.app" },
   { name: "Routin" },
+  { name: "Zahra", href: "https://zahra-ten-mu.vercel.app" },
+  { name: "Luxirious", href: "https://luxirious.vercel.app" },
+  { name: "Dortho", href: "https://dortho.vercel.app" },
+  { name: "DKS Store", href: "https://dksstore.vercel.app" },
+  { name: "Karim24", href: "https://karim24.vercel.app" },
 ];
 
 export const skills = [

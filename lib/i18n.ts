@@ -33,7 +33,14 @@ export type Dict = {
     toDark: string;
   };
   skills: { heading: string; lead: string };
-  projects: { heading: string; lead: string; role: string; note: string };
+  projects: {
+    heading: string;
+    lead: string;
+    role: string;
+    note: string;
+    viewSite: string;
+    recent: string;
+  };
   contact: { heading: string; lead: string; cta: string };
   footer: { line: string };
 };
@@ -93,7 +100,9 @@ export const dict: Record<Lang, Dict> = {
       heading: "Projects",
       lead: "Products I work on as a developer.",
       role: "Full stack & mobile developer",
-      note: "Only the name and my role are listed here. Project details, stacks and links are not confirmed yet, so I left them out.",
+      note: "Projects with a button open their live site in a new tab. The other projects are not online yet, so they have no link.",
+      viewSite: "View site",
+      recent: "Recent",
     },
     contact: {
       heading: "Contact",
@@ -157,7 +166,9 @@ export const dict: Record<Lang, Dict> = {
       heading: "Projets",
       lead: "Des produits sur lesquels je travaille comme développeur.",
       role: "Développeur full stack et mobile",
-      note: "Seuls le nom et mon rôle sont indiqués ici. Les détails, les stacks et les liens des projets ne sont pas encore confirmés, je ne les ai donc pas ajoutés.",
+      note: "Les projets avec un bouton ouvrent leur site en ligne dans un nouvel onglet. Les autres projets ne sont pas encore en ligne, ils n'ont donc pas de lien.",
+      viewSite: "Voir le site",
+      recent: "Récent",
     },
     contact: {
       heading: "Contact",
